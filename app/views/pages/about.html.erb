@@ -1,0 +1,36 @@
+<% content_for :title, "About — Pokemon Explorer" %>
+
+<div class="container py-4">
+  <h1 class="mb-3">About this project</h1>
+
+  <p class="lead">
+    Pokemon Explorer is a Rails Intro project that displays Pokémon, their types, and abilities using data from the public
+    <a href="https://pokeapi.co" rel="noopener noreferrer" target="_blank">PokeAPI</a>, plus synthetic trainer records generated with
+    <a href="https://github.com/faker-ruby/faker" rel="noopener noreferrer" target="_blank">Faker</a> in <code>db/seeds.rb</code>.
+  </p>
+
+  <h2 class="h4 mt-4">Data sources</h2>
+  <ul>
+    <li><strong>Primary:</strong> PokeAPI — national Pokédex entries (Gen 1 and Gen 2 in the current seed), types, and abilities.</li>
+    <li><strong>Secondary:</strong> Faker — <code>trainers</code> table (name, hometown, badge_count) to satisfy multi-source seeding.</li>
+  </ul>
+
+  <h2 class="h4 mt-4">Database overview</h2>
+  <p>
+    Core tables: <code>pokemons</code>, <code>types</code>, <code>abilities</code>, join tables <code>pokemon_types</code> and <code>pokemon_abilities</code>, and <code>trainers</code>.
+    Pokémon relate to types and abilities through many-to-many associations used on list and detail pages.
+  </p>
+
+  <h2 class="h4 mt-4">ERD (schema diagram)</h2>
+  <p class="text-muted small">
+    Assignment feature 1.2 — planned tables and relationships (source file also under <code>pictures/pokemon_explorer_ERD.png</code> in the repo).
+  </p>
+  <figure class="mt-2 mb-0">
+    <%= image_tag "pictures/pokemon_explorer_ERD.png", alt: "Pokemon Explorer database entity-relationship diagram", class: "img-fluid rounded border shadow-sm" %>
+    <figcaption class="text-muted small mt-2">Entity-relationship diagram for this application.</figcaption>
+  </figure>
+
+  <p class="text-muted small mt-4 mb-0">
+    Pokémon and related names are trademarks of Nintendo, Creatures Inc., and GAME FREAK. This site is for educational use only.
+  </p>
+</div>

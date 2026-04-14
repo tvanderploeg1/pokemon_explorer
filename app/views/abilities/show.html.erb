@@ -1,0 +1,42 @@
+<% content_for :title, "#{@ability.name.titleize} — Abilities — Pokemon Explorer" %>
+
+<div class="container py-4">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><%= link_to "Abilities", abilities_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @ability.name.titleize %></li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-3"><%= @ability.name.titleize %></h1>
+
+  <% if @ability.effect_text.present? %>
+    <p class="mb-4"><%= @ability.effect_text %></p>
+  <% end %>
+
+  <h2 class="h5 text-muted mb-3">Pokémon with this ability</h2>
+
+  <% if @pokemons.total_count.zero? %>
+    <p class="text-muted">No Pokémon linked to this ability.</p>
+  <% else %>
+    <%= paginate @pokemons %>
+    <ul class="list-group">
+      <% @pokemons.each do |pokemon| %>
+        <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3 min-w-0">
+            <% if pokemon.sprite_url.present? %>
+              <%= link_to pokemon_path(pokemon), class: "flex-shrink-0" do %>
+                <%= image_tag pokemon.sprite_url, alt: pokemon.name, class: "rounded", width: 108, height: 108, loading: "lazy" %>
+              <% end %>
+            <% else %>
+              <span class="d-inline-block flex-shrink-0 bg-secondary-subtle rounded" style="width: 108px; height: 108px;" aria-hidden="true"></span>
+            <% end %>
+            <%= link_to pokemon.name.titleize, pokemon_path(pokemon), class: "text-decoration-none text-truncate" %>
+          </div>
+          <span class="text-muted small flex-shrink-0">#<%= pokemon.pokedex_number %></span>
+        </li>
+      <% end %>
+    </ul>
+    <%= paginate @pokemons %>
+  <% end %>
+</div>

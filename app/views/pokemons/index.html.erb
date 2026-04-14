@@ -1,0 +1,51 @@
+<% content_for :title, "Pokémon — Pokemon Explorer" %>
+
+<div class="container py-4">
+  <h1 class="mb-3">Pokémon</h1>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <%= form_with url: pokemons_path, method: :get, local: true, class: "row g-3 align-items-end" do %>
+        <div class="col-md-5">
+          <%= label_tag :q, "Search by name", class: "form-label" %>
+          <%= text_field_tag :q, @search_query, class: "form-control", placeholder: "e.g. pika" %>
+        </div>
+
+        <div class="col-md-5">
+          <%= label_tag :type_id, "Filter by type", class: "form-label" %>
+          <%= select_tag :type_id,
+                         options_from_collection_for_select(@types_for_filter, :id, :name, @selected_type_id),
+                         include_blank: "All types",
+                         class: "form-select" %>
+        </div>
+
+        <div class="col-md-2 d-grid gap-2">
+          <%= submit_tag "Apply", class: "btn btn-primary" %>
+          <%= link_to "Reset", pokemons_path, class: "btn btn-outline-secondary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @pokemons.total_count.zero? %>
+    <p class="text-muted">No results found. Try a different search or filter.</p>
+  <% else %>
+    <%= paginate @pokemons %>
+    <ul class="list-group">
+      <% @pokemons.each do |pokemon| %>
+        <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3 min-w-0">
+            <% if pokemon.sprite_url.present? %>
+              <%= image_tag pokemon.sprite_url, alt: pokemon.name, class: "rounded flex-shrink-0", width: 108, height: 108, loading: "lazy" %>
+            <% else %>
+              <span class="d-inline-block flex-shrink-0 bg-secondary-subtle rounded" style="width: 48px; height: 48px;" aria-hidden="true"></span>
+            <% end %>
+            <%= link_to pokemon.name.titleize, pokemon_path(pokemon), class: "text-decoration-none text-truncate" %>
+          </div>
+          <span class="text-muted small flex-shrink-0">#<%= pokemon.pokedex_number %></span>
+        </li>
+      <% end %>
+    </ul>
+    <%= paginate @pokemons %>
+  <% end %>
+</div>

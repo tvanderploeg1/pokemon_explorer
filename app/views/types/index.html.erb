@@ -1,0 +1,19 @@
+<% content_for :title, "Types — Pokemon Explorer" %>
+
+<div class="container py-4">
+  <h1 class="mb-3">Types</h1>
+
+  <% if @types.total_count.zero? %>
+    <p class="text-muted">No types yet. Run <code>bin/rails db:seed</code>.</p>
+  <% else %>
+    <%= paginate @types %>
+    <ul class="list-group">
+      <% @types.each do |type| %>
+        <li class="list-group-item">
+          <%= link_to type.name.titleize, type_path(type), class: "text-decoration-none" %>
+        </li>
+      <% end %>
+    </ul>
+    <%= paginate @types %>
+  <% end %>
+</div>

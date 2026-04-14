@@ -1,0 +1,59 @@
+<% content_for :title, "#{@pokemon.name.titleize} — Pokemon Explorer" %>
+
+<div class="container py-4">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><%= link_to "Pokémon", pokemons_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @pokemon.name.titleize %></li>
+    </ol>
+  </nav>
+
+  <div class="row align-items-start g-3 mb-4">
+    <div class="col-auto">
+      <% if @pokemon.sprite_url.present? %>
+        <%= image_tag @pokemon.sprite_url, alt: @pokemon.name, class: "img-fluid rounded border bg-white p-2", style: "max-width: 480px;", loading: "lazy" %>
+      <% else %>
+        <div class="bg-secondary-subtle rounded border d-flex align-items-center justify-content-center text-muted small" style="width: 480px; height: 480px;">
+          No sprite
+        </div>
+      <% end %>
+    </div>
+    <div class="col">
+      <h1 class="mb-2"><%= @pokemon.name.titleize %></h1>
+      <p class="text-muted mb-0">National Pokédex #<%= @pokemon.pokedex_number %></p>
+    </div>
+  </div>
+
+  <dl class="row">
+    <dt class="col-sm-3">Height</dt>
+    <dd class="col-sm-9"><%= @pokemon.height %></dd>
+    <dt class="col-sm-3">Weight</dt>
+    <dd class="col-sm-9"><%= @pokemon.weight %></dd>
+    <dt class="col-sm-3">Base experience</dt>
+    <dd class="col-sm-9"><%= @pokemon.base_experience %></dd>
+    <dt class="col-sm-3">Types</dt>
+    <dd class="col-sm-9">
+      <% if @pokemon.types.any? %>
+        <ul class="list-inline mb-0">
+          <% @pokemon.types.order(:name).each do |type| %>
+            <li class="list-inline-item"><%= link_to type.name.titleize, type_path(type), class: "badge text-decoration-none", style: pokemon_type_badge_style(type) %></li>
+          <% end %>
+        </ul>
+      <% else %>
+        <span class="text-muted">None recorded.</span>
+      <% end %>
+    </dd>
+    <dt class="col-sm-3">Abilities</dt>
+    <dd class="col-sm-9">
+      <% if @pokemon.abilities.any? %>
+        <ul class="list-inline mb-0">
+          <% @pokemon.abilities.order(:name).each do |ability| %>
+            <li class="list-inline-item"><%= link_to ability.name.titleize, ability_path(ability), class: "badge text-bg-secondary text-decoration-none" %></li>
+          <% end %>
+        </ul>
+      <% else %>
+        <span class="text-muted">None recorded.</span>
+      <% end %>
+    </dd>
+  </dl>
+</div>

@@ -1,0 +1,19 @@
+<% content_for :title, "Abilities — Pokemon Explorer" %>
+
+<div class="container py-4">
+  <h1 class="mb-3">Abilities</h1>
+
+  <% if @abilities.total_count.zero? %>
+    <p class="text-muted">No abilities yet. Run <code>bin/rails db:seed</code>.</p>
+  <% else %>
+    <%= paginate @abilities %>
+    <ul class="list-group">
+      <% @abilities.each do |ability| %>
+        <li class="list-group-item">
+          <%= link_to ability.name.titleize, ability_path(ability), class: "text-decoration-none" %>
+        </li>
+      <% end %>
+    </ul>
+    <%= paginate @abilities %>
+  <% end %>
+</div>
